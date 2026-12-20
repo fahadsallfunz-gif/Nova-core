@@ -1,0 +1,21 @@
+name: NovaCore
+options:
+  bundleIdPrefix: com.novacore.app
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  NovaCore:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.novacore.app
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        ARCHS: arm64
+        ONLY_ACTIVE_ARCH: NO
+        CODE_SIGN_STYLE: Automatic
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
