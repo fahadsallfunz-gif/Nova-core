@@ -1,0 +1,29 @@
+name: Build NovaCore IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate and Build
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild \
+            -project NovaCore.xcodeproj \
+            -scheme NovaCore \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+          mkdir -p build/Payload
+          cp -R build/dd/Build/Products/Release-iphoneos/NovaCore.app build/Payload/
+          cd build && zip -r -y NovaCore.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NovaCore-IPA
+          path: build/NovaCore.ipa
